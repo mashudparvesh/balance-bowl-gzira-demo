@@ -1,0 +1,139 @@
+{
+  "tagline": "Nutritious plant-based dining on Gzira waterfront",
+  "hero_headline": "Wholesome plant-based bowls crafted for your wellbeing",
+  "hero_subtext": "Experience vibrant vegetarian and vegan culinary masterpieces right along Triq Ix-Xatt in Gzira. Nourish your body with locally sourced, organic ingredients designed for optimal health.",
+  "about_headline": "Why Gzira Locals Trust Balance Bowl",
+  "about_text": "Founded on the belief that healthy eating should never compromise on flavor, Balance Bowl has become Gzira's premier destination for wholesome plant-based cuisine. Our passionate culinary team crafts every bowl and green with dedication to sustainability, fresh produce, and exceptional taste. We invite you to experience a peaceful dining sanctuary overlooking the stunning Marsamxett Harbour.",
+  "stats": [
+    {
+      "value": "5+",
+      "label": "Years in Gzira"
+    },
+    {
+      "value": "15K+",
+      "label": "Bowls Served"
+    },
+    {
+      "value": "4.9\u2605",
+      "label": "Client Rating"
+    }
+  ],
+  "offerings": [
+    {
+      "title": "Mediterranean Quinoa Power Bowl",
+      "category": "Signature Bowls",
+      "price": "\u20ac12.50",
+      "description": "Organic quinoa topped with roasted chickpeas, kalamata olives, cucumbers, and a zesty tahini dressing. Packed with plant-based protein and vibrant local flavors."
+    },
+    {
+      "title": "Avocado Green Goddess Salad",
+      "category": "Greens",
+      "price": "\u20ac11.00",
+      "description": "Fresh baby spinach, sliced avocado, edamame, and toasted hemp seeds drizzled with our house-made herb dressing. A refreshing and nutrient-dense vitality booster."
+    },
+    {
+      "title": "Tofu Teriyaki Harvest Bowl",
+      "category": "Signature Bowls",
+      "price": "\u20ac13.50",
+      "description": "Crispy organic tofu, brown rice, steamed broccoli, carrots, and sesame ginger glaze. Perfectly balanced to fuel your active Mediterranean lifestyle."
+    },
+    {
+      "title": "Custom Protein Superfood Bowl",
+      "category": "Custom Creations",
+      "price": "\u20ac14.00",
+      "description": "Design your own masterpiece choosing from our daily selection of superfood bases, proteins, and dressings. Tailored entirely to your dietary preferences and nutritional needs."
+    }
+  ],
+  "showcase": [
+    {
+      "title": "Harbour View Seating",
+      "tag": "Atmosphere",
+      "subtitle": "Enjoy your wholesome meal with breathtaking views of the Manoel Island waterfront.",
+      "image": "images/img_2.jpg"
+    },
+    {
+      "title": "Fresh Daily Harvest",
+      "tag": "Ingredients",
+      "subtitle": "We source our vegetables and organic produce daily from trusted Maltese farmers.",
+      "image": "images/img_3.jpg"
+    },
+    {
+      "title": "Artisanal Preparation",
+      "tag": "Craftsmanship",
+      "subtitle": "Every bowl is meticulously prepared by our expert vegan chefs to ensure peak flavor.",
+      "image": "images/img_4.jpg"
+    },
+    {
+      "title": "Cozy Interior Sanctuary",
+      "tag": "Ambiance",
+      "subtitle": "Relax in our warm, plant-filled dining space designed for mindful eating and community.",
+      "image": "images/img_5.jpg"
+    }
+  ],
+  "testimonials": [
+    {
+      "author": "Maria Borg",
+      "role": "Local Resident",
+      "quote": "Balance Bowl is an absolute gem on the Gzira strand. The Mediterranean Quinoa Bowl is my go-to lunch for clean energy and incredible taste."
+    },
+    {
+      "author": "Liam Vella",
+      "role": "Fitness Coach",
+      "quote": "As someone who tracks macros, finding a restaurant with such transparent and nutritious vegan options is a game-changer. The quality here is consistently 4.9 stars!"
+    },
+    {
+      "author": "Elena Caruana",
+      "role": "Regular Diner",
+      "quote": "The atmosphere is so calming, and the staff treat you like family. I love bringing friends here for a healthy meal overlooking the marina."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are all items on the menu 100% vegetarian and vegan?",
+      "a": "Yes! Our entire menu at Balance Bowl is strictly plant-based, featuring 100% vegetarian and vegan ingredients with plenty of gluten-free options available."
+    },
+    {
+      "q": "Do you offer takeaway and delivery services in Gzira?",
+      "a": "Absolutely. You can order online for quick pickup or take advantage of local delivery services operating around the Gzira, Sliema, and St. Julian's areas."
+    },
+    {
+      "q": "Do I need to make a reservation for dinner?",
+      "a": "While walk-ins are always welcome along Triq Ix-Xatt, we recommend booking a table in advance during peak weekend hours to secure a prime waterfront view."
+    }
+  ],
+  "translations_alt": {
+    "tagline": "Ikliet nutrittivi bba\u017cati fuq il-pjanti fuq il-Marina tal-G\u017cira",
+    "hero_headline": "Bwieqi b'sa\u0127\u0127ithom ma\u0127duma g\u0127all-benesseri tieg\u0127ek",
+    "hero_subtext": "Esperjenza ta' ikel vegetarjan u vegan mill-aqwa e\u017catt tul Triq Ix-Xatt fil-G\u017cira. Nutri lil \u0121ismek b'ingredjenti organi\u010bi u lokali ddisinjati g\u0127al sa\u0127\u0127a ottimali.",
+    "about_headline": "G\u0127aliex il-Klijenti tal-G\u017cira Jafdaw lil Balance Bowl",
+    "about_text": "Imwaqqaf fuq il-kun\u010bett li l-ikel tajjeb g\u0127as-sa\u0127\u0127a m'g\u0127andu qatt jikkomprometti t-tog\u0127ma, Balance Bowl sar id-destinazzjoni ewlenija fil-G\u017cira g\u0127all-k\u010bina bba\u017cata fuq il-pjanti. It-tim kulinari tag\u0127na jipprepara kull platt b'dedikazzjoni g\u0127as-sostenibbilt\u00e0 u ingredjenti friski. A\u0127na nistidnuk tesperjenza santwarju tal-ikel pa\u010bifiku li j\u0127ares lejn il-Port ta' Marsamxett.",
+    "offerings_title": "Il-Bwieqi u l-Insalati Primi Tag\u0127na",
+    "showcase_title": "Is-Santwarju tal-Ikel",
+    "cta_book": "Ibbukkja Mejda",
+    "nav_services": "Menu",
+    "nav_tool": "G\u0127odda",
+    "nav_work": "Gallerija",
+    "nav_reviews": "Revi\u017cjonijiet",
+    "nav_contact": "Kuntatt"
+  },
+  "business_name": "Balance Bowl",
+  "category": "Restaurant",
+  "city": "Gzira",
+  "country": "Malta",
+  "phone": "+356 2732 0556",
+  "email": "contact@balance-bowl.com",
+  "address": "182 Triq Ix-Xatt, Gzira, Malta",
+  "currency": "EUR",
+  "currency_symbol": "\u20ac",
+  "hero_image": "images/img_0.jpg",
+  "about_image": "images/img_1.jpg",
+  "promo_video": "",
+  "offerings_title": "Our Signature Bowls & Greens",
+  "showcase_title": "The Dining Sanctuary",
+  "lang_alt": {
+    "enabled": true,
+    "code": "MT",
+    "name": "Malti",
+    "rtl": false
+  }
+}

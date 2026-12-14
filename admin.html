@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Balance Bowl</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen" style="font-family: Inter, sans-serif;">
+  <div id="admin-login" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-xl p-8 max-w-md w-full space-y-5 border border-slate-200">
+      <h1 class="text-2xl font-bold">Owner Admin Dashboard</h1>
+      <p class="text-sm text-slate-500">Full CMS: Add, edit, or remove packages, photos, reviews, FAQs, and manage leads.<br><span class="font-semibold text-amber-700">Demo Password: demo1234</span></p>
+      <input id="admin-pass" type="password" placeholder="Enter password (demo1234)" class="w-full px-4 py-3 rounded-xl border border-slate-300" />
+      <button id="login-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl">Sign In</button>
+      <p id="login-err" class="hidden text-xs text-red-600 font-medium">Incorrect password. Try: demo1234</p>
+      <a href="index.html" class="block text-center text-sm text-slate-500 hover:underline">&larr; Back to Website</a>
+    </div>
+  </div>
+
+  <div id="admin-panel" class="hidden max-w-6xl mx-auto p-4 sm:p-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+      <div><h1 class="text-xl font-bold">Website CMS &amp; Lead Manager</h1><p class="text-xs text-slate-500">Add, edit, or remove any item—changes update your live site immediately.</p></div>
+      <div class="flex gap-3">
+        <a href="index.html" class="bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold px-4 py-2 rounded-xl">View Live Site &rarr;</a>
+        <button id="reset-cfg-btn" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold px-4 py-2 rounded-xl">Reset Defaults</button>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+      <h2 class="font-bold text-lg border-b pb-2">1. Brand Info, Hero &amp; About Photos</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="text-xs font-semibold text-slate-600">Business Name</label><input id="ed-name" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Tagline</label><input id="ed-tagline" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Phone</label><input id="ed-phone" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Address</label><input id="ed-address" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">Hero Headline</label><input id="ed-hero-h" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">Hero Subtext</label><textarea id="ed-hero-p" rows="2" class="w-full mt-1 px-3 py-2 border rounded-lg"></textarea></div>
+        <div><label class="text-xs font-semibold text-slate-600">Hero Photo URL or Upload</label><input id="ed-hero-img" class="w-full mt-1 px-3 py-2 border rounded-lg text-xs" /><input type="file" accept="image/*" data-upload-target="ed-hero-img" class="mt-1 text-xs" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">About Photo URL or Upload</label><input id="ed-about-img" class="w-full mt-1 px-3 py-2 border rounded-lg text-xs" /><input type="file" accept="image/*" data-upload-target="ed-about-img" class="mt-1 text-xs" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">About Headline</label><input id="ed-about-h" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">About Description</label><textarea id="ed-about-p" rows="2" class="w-full mt-1 px-3 py-2 border rounded-lg"></textarea></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">2. Our Signature Bowls & Greens (Add / Edit / Remove)</h2>
+          <button id="add-off-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add Package</button>
+        </div>
+        <div id="ed-offerings-list" class="space-y-3"></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">3. The Dining Sanctuary (Add / Edit / Remove)</h2>
+          <button id="add-show-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add Item</button>
+        </div>
+        <div id="ed-showcase-list" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">4. FAQs (Add / Edit / Remove)</h2>
+          <button id="add-faq-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add FAQ</button>
+        </div>
+        <div id="ed-faq-list" class="space-y-2"></div>
+      </div>
+
+      <div class="pt-2">
+        <button id="save-cfg-btn" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl">Save All Changes</button>
+        <span id="save-toast" class="hidden ml-3 text-sm text-emerald-600 font-semibold">Saved!</span>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between"><h2 class="font-bold text-lg">5. Incoming Leads &amp; Inquiries</h2><button id="clear-leads-btn" class="text-xs text-red-600 hover:underline font-semibold">Clear All</button></div>
+      <div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="p-3">Date</th><th class="p-3">Type</th><th class="p-3">Name</th><th class="p-3">Contact</th><th class="p-3">Details</th><th class="p-3">Action</th></tr></thead><tbody id="leads-tbody" class="divide-y"></tbody></table></div>
+    </div>
+  </div>
+  <script id="default-config" type="application/json">{"tagline": "Nutritious plant-based dining on Gzira waterfront", "hero_headline": "Wholesome plant-based bowls crafted for your wellbeing", "hero_subtext": "Experience vibrant vegetarian and vegan culinary masterpieces right along Triq Ix-Xatt in Gzira. Nourish your body with locally sourced, organic ingredients designed for optimal health.", "about_headline": "Why Gzira Locals Trust Balance Bowl", "about_text": "Founded on the belief that healthy eating should never compromise on flavor, Balance Bowl has become Gzira's premier destination for wholesome plant-based cuisine. Our passionate culinary team crafts every bowl and green with dedication to sustainability, fresh produce, and exceptional taste. We invite you to experience a peaceful dining sanctuary overlooking the stunning Marsamxett Harbour.", "stats": [{"value": "5+", "label": "Years in Gzira"}, {"value": "15K+", "label": "Bowls Served"}, {"value": "4.9\u2605", "label": "Client Rating"}], "offerings": [{"title": "Mediterranean Quinoa Power Bowl", "category": "Signature Bowls", "price": "\u20ac12.50", "description": "Organic quinoa topped with roasted chickpeas, kalamata olives, cucumbers, and a zesty tahini dressing. Packed with plant-based protein and vibrant local flavors."}, {"title": "Avocado Green Goddess Salad", "category": "Greens", "price": "\u20ac11.00", "description": "Fresh baby spinach, sliced avocado, edamame, and toasted hemp seeds drizzled with our house-made herb dressing. A refreshing and nutrient-dense vitality booster."}, {"title": "Tofu Teriyaki Harvest Bowl", "category": "Signature Bowls", "price": "\u20ac13.50", "description": "Crispy organic tofu, brown rice, steamed broccoli, carrots, and sesame ginger glaze. Perfectly balanced to fuel your active Mediterranean lifestyle."}, {"title": "Custom Protein Superfood Bowl", "category": "Custom Creations", "price": "\u20ac14.00", "description": "Design your own masterpiece choosing from our daily selection of superfood bases, proteins, and dressings. Tailored entirely to your dietary preferences and nutritional needs."}], "showcase": [{"title": "Harbour View Seating", "tag": "Atmosphere", "subtitle": "Enjoy your wholesome meal with breathtaking views of the Manoel Island waterfront.", "image": "images/img_2.jpg"}, {"title": "Fresh Daily Harvest", "tag": "Ingredients", "subtitle": "We source our vegetables and organic produce daily from trusted Maltese farmers.", "image": "images/img_3.jpg"}, {"title": "Artisanal Preparation", "tag": "Craftsmanship", "subtitle": "Every bowl is meticulously prepared by our expert vegan chefs to ensure peak flavor.", "image": "images/img_4.jpg"}, {"title": "Cozy Interior Sanctuary", "tag": "Ambiance", "subtitle": "Relax in our warm, plant-filled dining space designed for mindful eating and community.", "image": "images/img_5.jpg"}], "testimonials": [{"author": "Maria Borg", "role": "Local Resident", "quote": "Balance Bowl is an absolute gem on the Gzira strand. The Mediterranean Quinoa Bowl is my go-to lunch for clean energy and incredible taste."}, {"author": "Liam Vella", "role": "Fitness Coach", "quote": "As someone who tracks macros, finding a restaurant with such transparent and nutritious vegan options is a game-changer. The quality here is consistently 4.9 stars!"}, {"author": "Elena Caruana", "role": "Regular Diner", "quote": "The atmosphere is so calming, and the staff treat you like family. I love bringing friends here for a healthy meal overlooking the marina."}], "faqs": [{"q": "Are all items on the menu 100% vegetarian and vegan?", "a": "Yes! Our entire menu at Balance Bowl is strictly plant-based, featuring 100% vegetarian and vegan ingredients with plenty of gluten-free options available."}, {"q": "Do you offer takeaway and delivery services in Gzira?", "a": "Absolutely. You can order online for quick pickup or take advantage of local delivery services operating around the Gzira, Sliema, and St. Julian's areas."}, {"q": "Do I need to make a reservation for dinner?", "a": "While walk-ins are always welcome along Triq Ix-Xatt, we recommend booking a table in advance during peak weekend hours to secure a prime waterfront view."}], "translations_alt": {"tagline": "Ikliet nutrittivi bba\u017cati fuq il-pjanti fuq il-Marina tal-G\u017cira", "hero_headline": "Bwieqi b'sa\u0127\u0127ithom ma\u0127duma g\u0127all-benesseri tieg\u0127ek", "hero_subtext": "Esperjenza ta' ikel vegetarjan u vegan mill-aqwa e\u017catt tul Triq Ix-Xatt fil-G\u017cira. Nutri lil \u0121ismek b'ingredjenti organi\u010bi u lokali ddisinjati g\u0127al sa\u0127\u0127a ottimali.", "about_headline": "G\u0127aliex il-Klijenti tal-G\u017cira Jafdaw lil Balance Bowl", "about_text": "Imwaqqaf fuq il-kun\u010bett li l-ikel tajjeb g\u0127as-sa\u0127\u0127a m'g\u0127andu qatt jikkomprometti t-tog\u0127ma, Balance Bowl sar id-destinazzjoni ewlenija fil-G\u017cira g\u0127all-k\u010bina bba\u017cata fuq il-pjanti. It-tim kulinari tag\u0127na jipprepara kull platt b'dedikazzjoni g\u0127as-sostenibbilt\u00e0 u ingredjenti friski. A\u0127na nistidnuk tesperjenza santwarju tal-ikel pa\u010bifiku li j\u0127ares lejn il-Port ta' Marsamxett.", "offerings_title": "Il-Bwieqi u l-Insalati Primi Tag\u0127na", "showcase_title": "Is-Santwarju tal-Ikel", "cta_book": "Ibbukkja Mejda", "nav_services": "Menu", "nav_tool": "G\u0127odda", "nav_work": "Gallerija", "nav_reviews": "Revi\u017cjonijiet", "nav_contact": "Kuntatt"}, "business_name": "Balance Bowl", "category": "Restaurant", "city": "Gzira", "country": "Malta", "phone": "+356 2732 0556", "email": "contact@balance-bowl.com", "address": "182 Triq Ix-Xatt, Gzira, Malta", "currency": "EUR", "currency_symbol": "\u20ac", "hero_image": "images/img_0.jpg", "about_image": "images/img_1.jpg", "promo_video": "", "offerings_title": "Our Signature Bowls & Greens", "showcase_title": "The Dining Sanctuary", "lang_alt": {"enabled": true, "code": "MT", "name": "Malti", "rtl": false}}</script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance Bowl | Gzira Coastal Editorial & Espresso Glassmorphism</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Syne + DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Tailwind Configuration & Custom Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warmIvory: '#faf7f2',
+                        espresso: '#1c1917',
+                        bronze: '#b45309',
+                        bronzeHover: '#d97706',
+                    },
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        sans: ['DM Sans', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'glass-gradient': 'linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+            background-color: #faf7f2;
+            color: #1c1917;
+            font-family: 'DM Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-syne {
+            font-family: 'Syne', sans-serif;
+        }
+        /* Custom Glassmorphism Styles */
+        .glass-card {
+            background: rgba(28, 25, 23, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card-light {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(28, 25, 23, 0.1);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(180, 83, 9, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(180, 83, 9, 0.2);
+            transform: translateY(-2px);
+        }
+        /* Hide Scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-warmIvory text-espresso antialiased selection:bg-bronze selection:text-white">
+
+    <!-- DESKTOP FIXED SIDEBAR NAVIGATION (240px) -->
+    <aside class="hidden lg:flex flex-col justify-between fixed top-0 left-0 h-screen w-[240px] bg-espresso/95 backdrop-blur-2xl text-warmIvory p-8 z-50 border-r border-white/10">
+        <div>
+            <!-- Brand Logo -->
+            <a href="#" class="block mb-12">
+                <span class="font-syne text-2xl font-bold tracking-tight text-white block" data-field="business_name">Balance Bowl</span>
+                <span class="text-xs uppercase tracking-widest text-bronze font-semibold mt-1 block">Gzira, Malta</span>
+            </a>
+            
+            <!-- Navigation Links -->
+            <nav class="flex flex-col space-y-6">
+                <a href="#services" class="whitespace-nowrap text-sm font-medium text-warmIvory/70 hover:text-white transition-colors flex items-center group">
+                    <span class="w-1.5 h-1.5 rounded-full bg-bronze mr-3 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                    <span data-i18n="nav_services">Services</span>
+                </a>
+                <a href="#tool" class="whitespace-nowrap text-sm font-medium text-warmIvory/70 hover:text-white transition-colors flex items-center group">
+                    <span class="w-1.5 h-1.5 rounded-full bg-bronze mr-3 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                    <span data-i18n="nav_tool">Tool</span>
+                </a>
+                <a href="#work" class="whitespace-nowrap text-sm font-medium text-warmIvory/70 hover:text-white transition-colors flex items-center group">
+                    <span class="w-1.5 h-1.5 rounded-full bg-bronze mr-3 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                    <span data-i18n="nav_work">Work</span>
+                </a>
+                <a href="#reviews" class="whitespace-nowrap text-sm font-medium text-warmIvory/70 hover:text-white transition-colors flex items-center group">
+                    <span class="w-1.5 h-1.5 rounded-full bg-bronze mr-3 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                    <span data-i18n="nav_reviews">Reviews</span>
+                </a>
+                <a href="#contact" class="whitespace-nowrap text-sm font-medium text-warmIvory/70 hover:text-white transition-colors flex items-center group">
+                    <span class="w-1.5 h-1.5 rounded-full bg-bronze mr-3 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                    <span data-i18n="nav_contact">Contact</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer / Language Toggle -->
+        <div class="pt-6 border-t border-white/10 flex items-center justify-between">
+            <button id="lang-toggle" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-bronze transition-colors text-white">
+                EN / MT
+            </button>
+            <a href="#booking" data-i18n="cta_book" class="text-xs uppercase tracking-wider text-bronze font-bold hover:underline">
+                Book &rarr;
+            </a>
+        </div>
+    </aside>
+
+    <!-- MOBILE NAVIGATION HEADER -->
+    <header class="lg:hidden fixed top-0 left-0 right-0 z-50 bg-espresso/95 backdrop-blur-xl border-b border-white/10 px-6 py-4 flex items-center justify-between text-warmIvory">
+        <a href="#" class="font-syne text-lg font-bold tracking-tight text-white" data-field="business_name">Balance Bowl</a>
+        <div class="flex items-center space-x-4">
+            <button id="lang-toggle-mobile" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-white">EN / MT</button>
+            <button id="mobile-menu-btn" class="text-white focus:outline-none"><i class="fa-solid fa-bars text-xl"></i></button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-espresso/98 backdrop-blur-2xl flex flex-col items-center justify-center space-y-8 text-warmIvory text-xl font-syne hidden">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-white text-2xl"><i class="fa-solid fa-xmark"></i></button>
+        <a href="#services" class="mobile-nav-link" data-i18n="nav_services">Menu</a>
+        <a href="#tool" class="mobile-nav-link" data-i18n="nav_tool">Tool</a>
+        <a href="#work" class="mobile-nav-link" data-i18n="nav_work">Gallerija</a>
+        <a href="#reviews" class="mobile-nav-link" data-i18n="nav_reviews">Reviżjonijiet</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="nav_contact">Kuntatt</a>
+        <a href="#booking" class="mobile-nav-link px-6 py-3 bg-bronze text-white rounded-full text-base font-sans" data-i18n="cta_book">Ibbukkja Mejda</a>
+    </div>
+
+    <!-- MAIN SCROLLABLE CONTENT (Offset on desktop for sidebar) -->
+    <div class="lg:pl-[240px] min-h-screen flex flex-col justify-between">
+        <main class="flex-grow">
+
+            <!-- SECTION 1: HERO (Bento Collage Hero) -->
+            <section class="relative pt-28 lg:pt-16 pb-20 px-6 lg:px-16 max-w-7xl mx-auto min-h-[90vh] flex items-center">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+                    
+                    <!-- Left Value Proposition -->
+                    <div class="lg:col-span-7 space-y-6" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-bronze/10 text-bronze text-xs font-semibold tracking-wide uppercase">
+                            <i class="fa-solid fa-seedling"></i>
+                            <span data-field="tagline">Nutritious plant-based dining on Gzira waterfront</span>
+                        </div>
+                        <h1 class="font-syne text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-espresso leading-[1.1]" data-field="hero_headline">
+                            Wholesome plant-based bowls crafted for your wellbeing
+                        </h1>
+                        <p class="text-lg text-espresso/80 leading-relaxed font-sans max-w-2xl" data-field="hero_subtext">
+                            Experience vibrant vegetarian and vegan culinary masterpieces right along Triq Ix-Xatt in Gzira. Nourish your body with locally sourced, organic ingredients designed for optimal health.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-4">
+                            <a href="#tool" class="px-8 py-4 rounded-full bg-espresso text-warmIvory font-syne font-bold hover:bg-bronze transition-colors shadow-lg shadow-espresso/10 flex items-center space-x-2">
+                                <span>Build Your Bowl</span>
+                                <i class="fa-solid fa-arrow-right-long"></i>
+                            </a>
+                            <a href="#booking" class="px-8 py-4 rounded-full border border-espresso/20 text-espresso font-syne font-bold hover:bg-espresso hover:text-warmIvory transition-all">
+                                Reserve Table
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right 3-Tile Staggered Photo/Stat Mosaic -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4" data-aos="fade-left" data-aos-duration="1000">
+                        <div class="col-span-2 aspect-[16/9] rounded-2xl overflow-hidden shadow-xl relative group">
+                            <img id="hero-img" src="images/img_0.jpg" alt="Balance Bowl Gzira" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent flex items-end p-6">
+                                <span class="text-white font-syne font-semibold text-sm">Marsamxett Harbour Views</span>
+                            </div>
+                        </div>
+                        <div class="aspect-square rounded-2xl overflow-hidden shadow-lg relative group bg-espresso p-6 flex flex-col justify-between text-warmIvory">
+                            <i class="fa-solid fa-bowl-food text-3xl text-bronze"></i>
+                            <div>
+                                <span class="block font-syne text-2xl font-bold">100%</span>
+                                <span class="text-xs text-warmIvory/70">Plant-Based Organic</span>
+                            </div>
+                        </div>
+                        <div class="aspect-square rounded-2xl overflow-hidden shadow-lg relative group bg-bronze p-6 flex flex-col justify-between text-white">
+                            <i class="fa-solid fa-star text-3xl"></i>
+                            <div>
+                                <span class="block font-syne text-2xl font-bold">4.9 / 5</span>
+                                <span class="text-xs text-white/80">Local Gzira Rating</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 2: CUSTOM WOW WIDGET (Macro & Bowl Architect) -->
+            <section id="tool" class="py-20 px-6 lg:px-16 bg-espresso text-warmIvory relative overflow-hidden">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                        <span class="text-bronze uppercase tracking-widest text-xs font-bold block mb-2">Interactive Masterpiece</span>
+                        <h2 class="font-syne text-3xl lg:text-4xl font-bold text-white mb-4">Custom Macro & Bowl Architect</h2>
+                        <p class="text-warmIvory/70 text-sm sm:text-base">Tailor your custom bowl live. Watch macros and exact pricing in EUR (€) compute instantly as you build your ideal meal.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start" data-aos="fade-up" data-aos-delay="200">
+                        
+                        <!-- Left Controls: Options -->
+                        <div class="lg:col-span-7 space-y-8 glass-card p-6 sm:p-8 rounded-3xl">
+                            <!-- Base Selection -->
+                            <div>
+                                <label class="block font-syne text-sm font-semibold uppercase tracking-wider text-bronze mb-3">1. Choose Your Base</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="builder-bases">
+                                    <button type="button" data-type="base" data-name="Organic Quinoa" data-cal="180" data-pro="6" data-carb="32" data-fat="3" data-price="3.50" class="builder-btn active p-3 rounded-xl border border-white/20 bg-white/10 text-left text-xs font-medium hover:border-bronze transition-all">
+                                        <span class="block font-bold text-white">Organic Quinoa</span>
+                                        <span class="text-warmIvory/60 text-[11kpx]">180 kcal | €3.50</span>
+                                    </button>
+                                    <button type="button" data-type="base" data-name="Ancient Grains" data-cal="210" data-pro="7" data-carb="38" data-fat="4" data-price="3.80" class="builder-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left text-xs font-medium hover:border-bronze transition-all">
+                                        <span class="block font-bold text-white">Ancient Grains</span>
+                                        <span class="text-warmIvory/60 text-[11px]">210 kcal | €3.80</span>
+                                    </button>
+                                    <button type="button" data-type="base" data-name="Zucchini Noodles" data-cal="45" data-pro="2" data-carb="8" data-fat="1" data-price="4.00" class="builder-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left text-xs font-medium hover:border-bronze transition-all">
+                                        <span class="block font-bold text-white">Zucchini Noodles</span>
+                                        <span class="text-warmIvory/60 text-[11px]">45 kcal | €4.00</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Protein Selection -->
+                            <div>
+                                <label class="block font-syne text-sm font-semibold uppercase tracking-wider text-bronze mb-3">2. Choose Your Protein</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="builder-proteins">
+                                    <button type="button" data-type="protein" data-name="Grilled Sea Bass" data-cal="220" data-pro="28" data-carb="0" data-fat="11" data-price="6.50" class="builder-btn active p-3 rounded-xl border border-white/20 bg-white/10 text-left text-xs font-medium hover:border-bronze transition-all">
+                                        <span class="block font-bold text-white">Grilled Sea Bass</span>
+                                        <span class="text-warmIvory/60 text-[11px]">220 kcal | €6.50</span>
+                                    </button>
+                                    <button type="button" data-type="protein" data-name="Herb Chicken" data-cal="190" data-pro="31" data-carb="1" data-fat="6" data-price="5.50" class="builder-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left text-xs font-medium hover:border-bronze transition-all">
+                                        <span class="block font-bold text-white">Herb Chicken</span>
+                                        <span class="text-warmIvory/60 text-[11px]">190 kcal | €5.50</span>
+                                    </button>
+                                    <button type="button" data-type="protein" data-name="Crispy Tofu" data-cal="160" data-pro="14" data-carb="4" data-fat="10" data-price="4.50" class="builder-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left text-xs font-medium hover:border-bronze transition-all">
+                                        <span class="block font-bold text-white">Crispy Tofu</span>
+                                        <span class="text-warmIvory/60 text-[11px]">160 kcal | €4.50</span>
+                                    </button>
+                                    <button type="button" data-type="protein" data-name="Maltese Sausage Crumble" data-cal="280" data-pro="18" data-carb="5" data-fat="21" data-price="5.00" class="builder-btn p-3 rounded-xl border border-white/10 bg-white/5 text-left text-xs font-medium hover:border-bronze transition-all">
+                                        <span class="block font-bold text-white">Maltese Sausage</span>
+                                        <span class="text-warmIvory/60 text-[11px]">280 kcal | €5.00</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Toppings & Dressings -->
+                            <div>
+                                <label class="block font-syne text-sm font-semibold uppercase tracking-wider text-bronze mb-3">3. Toppings & Dressings (Multiple)</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="builder-toppings">
+                                    <label class="flex items-center space-x-2 p-3 rounded-xl border border-white/10 bg-white/5 cursor-pointer hover:border-bronze transition-all text-xs">
+                                        <input type="checkbox" checked data-type="topping" data-name="Avocado Slices" data-cal="120" data-pro="2" data-carb="6" data-fat="11" data-price="2.00" class="accent-bronze">
+                                        <div>
+                                            <span class="block font-bold text-white">Avocado Slices</span>
+                                            <span class="text-warmIvory/60 text-[11px]">+ €2.00</span>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center space-x-2 p-3 rounded-xl border border-white/10 bg-white/5 cursor-pointer hover:border-bronze transition-all text-xs">
+                                        <input type="checkbox" checked data-type="topping" data-name="Roasted Chickpeas" data-cal="90" data-pro="5" data-carb="15" data-fat="2" data-price="1.50" class="accent-bronze">
+                                        <div>
+                                            <span class="block font-bold text-white">Roasted Chickpeas</span>
+                                            <span class="text-warmIvory/60 text-[11px]">+ €1.50</span>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center space-x-2 p-3 rounded-xl border border-white/10 bg-white/5 cursor-pointer hover:border-bronze transition-all text-xs">
+                                        <input type="checkbox" data-type="topping" data-name="Tahini Lemon Dressing" data-cal="110" data-pro="3" data-carb="4" data-fat="10" data-price="1.20" class="accent-bronze">
+                                        <div>
+                                            <span class="block font-bold text-white">Tahini Dressing</span>
+                                            <span class="text-warmIvory/60 text-[11px]">+ €1.20</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Live Visual Bowl Render & Computations -->
+                        <div class="lg:col-span-5 glass-card p-6 sm:p-8 rounded-3xl sticky lg:top-28">
+                            <div class="text-center pb-6 border-b border-white/10">
+                                <span class="text-xs uppercase tracking-widest text-bronze font-bold block mb-1">Live Bowl Configuration</span>
+                                <h3 id="live-bowl-title" class="font-syne text-xl font-bold text-white">Custom Superfood Masterpiece</h3>
+                            </div>
+
+                            <!-- Visual Bowl Graphic -->
+                            <div class="py-8 flex justify-center items-center">
+                                <div class="w-48 h-48 rounded-full border-4 border-bronze/40 bg-gradient-to-b from-white/10 to-white/5 flex flex-col items-center justify-center text-center p-4 relative shadow-2xl animate-pulse">
+                                    <i class="fa-solid fa-bowl-food text-4xl text-bronze mb-2"></i>
+                                    <span class="text-xs font-bold text-white tracking-wide" id="render-base-text">Organic Quinoa</span>
+                                    <span class="text-[10px] text-warmIvory/70" id="render-protein-text">+ Grilled Sea Bass</span>
+                                </div>
+                            </div>
+
+                            <!-- Live Macros Grid -->
+                            <div class="grid grid-cols-4 gap-2 text-center py-4 bg-white/5 rounded-2xl mb-6 border border-white/10">
+                                <div>
+                                    <span class="block font-syne text-lg font-bold text-white" id="stat-cal">410</span>
+                                    <span class="text-[10px] uppercase text-warmIvory/60">Calories</span>
+                                </div>
+                                <div>
+                                    <span class="block font-syne text-lg font-bold text-bronze" id="stat-pro">36g</span>
+                                    <span class="text-[10px] uppercase text-warmIvory/60">Protein</span>
+                                </div>
+                                <div>
+                                    <span class="block font-syne text-lg font-bold text-white" id="stat-carb">38g</span>
+                                    <span class="text-[10px] uppercase text-warmIvory/60">Carbs</span>
+                                </div>
+                                <div>
+                                    <span class="block font-syne text-lg font-bold text-white" id="stat-fat">14g</span>
+                                    <span class="text-[10px] uppercase text-warmIvory/60">Fats</span>
+                                </div>
+                            </div>
+
+                            <!-- Total Price & Order CTA -->
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-sm font-syne text-warmIvory/80">Total Price:</span>
+                                <span class="font-syne text-3xl font-bold text-white" id="stat-price">€13.50</span>
+                            </div>
+
+                            <button id="builder-order-btn" class="w-full py-4 rounded-full bg-bronze hover:bg-bronzeHover transition-colors text-white font-syne font-bold text-sm tracking-wide shadow-lg shadow-bronze/30">
+                                Order This Bowl &rarr;
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: OUR SIGNATURE BOWLS & GREENS (Services) -->
+            <section id="services" class="py-20 px-6 lg:px-16 max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12" data-aos="fade-up">
+                    <div>
+                        <span class="text-bronze uppercase tracking-widest text-xs font-bold block mb-2" data-field="offerings_title">Our Signature Bowls & Greens</span>
+                        <h2 class="font-syne text-3xl lg:text-4xl font-bold text-espresso">Artisanal Plant-Based Creations</h2>
+                    </div>
+                    <!-- Offering Filters -->
+                    <div id="offering-filters" class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                        <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso text-white transition-colors">All Dishes</button>
+                        <button data-filter="Signature Bowls" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso/10 text-espresso hover:bg-espresso hover:text-white transition-colors">Signature Bowls</button>
+                        <button data-filter="Greens" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso/10 text-espresso hover:bg-espresso hover:text-white transition-colors">Greens</button>
+                        <button data-filter="Custom Creations" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso/10 text-espresso hover:bg-espresso hover:text-white transition-colors">Custom</button>
+                    </div>
+                </div>
+
+                <!-- Offerings Grid -->
+                <div id="offerings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Dynamically populated via app.js -->
+                </div>
+            </section>
+
+            <!-- SECTION 4: THE DINING SANCTUARY (Showcase) -->
+            <section id="work" class="py-20 px-6 lg:px-16 bg-espresso/5 border-y border-espresso/10">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                        <span class="text-bronze uppercase tracking-widest text-xs font-bold block mb-2" data-field="showcase_title">The Dining Sanctuary</span>
+                        <h2 class="font-syne text-3xl lg:text-4xl font-bold text-espresso mb-4">Gzira Waterfront Ambience</h2>
+                        <p class="text-espresso/70 text-sm sm:text-base">Immerse yourself in our calming, plant-filled sanctuary overlooking Marsamxett Harbour.</p>
+                    </div>
+
+                    <!-- Showcase Grid -->
+                    <div id="showcase-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up" data-aos-delay="200">
+                        <!-- Dynamically populated via app.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: TESTIMONIALS (Reviews) -->
+            <section id="reviews" class="py-20 px-6 lg:px-16 max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                    <span class="text-bronze uppercase tracking-widest text-xs font-bold block mb-2">Local Appreciation</span>
+                    <h2 class="font-syne text-3xl lg:text-4xl font-bold text-espresso mb-4">What Gzira Locals Say</h2>
+                </div>
+
+                <!-- Testimonials Grid -->
+                <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Dynamically populated via app.js -->
+                </div>
+            </section>
+
+            <!-- SECTION 6: BOOKING / CONTACT & LOCATION -->
+            <section id="contact" class="py-20 px-6 lg:px-16 bg-espresso text-warmIvory relative">
+                <div id="booking" class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left: Contact Info & Opening Hours -->
+                    <div class="lg:col-span-6 space-y-8" data-aos="fade-right">
+                        <div>
+                            <span class="text-bronze uppercase tracking-widest text-xs font-bold block mb-2">Visit Balance Bowl</span>
+                            <h2 class="font-syne text-3xl lg:text-4xl font-bold text-white mb-4">Reserve Your Waterfront Table</h2>
+                            <p class="text-warmIvory/70 text-sm leading-relaxed">Join us along Triq Ix-Xatt in Gzira for an unforgettable plant-based dining experience overlooking Marsamxett Harbour.</p>
+                        </div>
+
+                        <div class="space-y-4 text-sm text-warmIvory/90">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 rounded-full bg-bronze/20 flex items-center justify-center text-bronze"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <span class="block font-bold text-white">Address</span>
+                                    <span data-field="address">182 Triq Ix-Xatt, Gzira, Malta</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 rounded-full bg-bronze/20 flex items-center justify-center text-bronze"><i class="fa-solid fa-phone"></i></div>
+                                <div>
+                                    <span class="block font-bold text-white">Phone / WhatsApp</span>
+                                    <span data-field="phone">+356 2732 0556</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 rounded-full bg-bronze/20 flex items-center justify-center text-bronze"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <span class="block font-bold text-white">Opening Hours</span>
+                                    <span>Mon - Sun: 08:00 AM – 10:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Google Map Embed -->
+                        <div class="rounded-2xl overflow-hidden h-48 border border-white/10">
+                            <iframe src="https://maps.google.com/maps?q=182+Triq+Ix-Xatt,+Gzira,+Malta&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Right: Reservation Form -->
+                    <div class="lg:col-span-6 glass-card p-8 sm:p-10 rounded-3xl" data-aos="fade-left">
+                        <h3 class="font-syne text-2xl font-bold text-white mb-6">Table Reservation / Order</h3>
+                        <form id="lead-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-warmIvory/70 mb-1">Your Name</label>
+                                <input type="text" id="lead-name" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-bronze text-sm" placeholder="Maria Borg">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider text-warmIvory/70 mb-1">Phone Number</label>
+                                    <input type="tel" id="lead-phone" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-bronze text-sm" placeholder="+356 9912 3456">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider text-warmIvory/70 mb-1">Email Address</label>
+                                    <input type="email" id="lead-email" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-bronze text-sm" placeholder="maria@example.com">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-warmIvory/70 mb-1">Service / Dish Selection</label>
+                                <input type="text" id="lead-service" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-bronze text-sm" placeholder="Table Reservation / Custom Bowl">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-warmIvory/70 mb-1">Notes / Custom Bowl Recipe</label>
+                                <textarea id="lead-details" rows="3" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-bronze text-sm" placeholder="Special requests or your custom bowl ingredients..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 rounded-full bg-bronze hover:bg-bronzeHover transition-colors text-white font-syne font-bold text-sm tracking-wide shadow-lg shadow-bronze/30">
+                                Confirm Reservation &rarr;
+                            </button>
+                            <p id="lead-success" class="hidden text-center text-xs text-green-400 font-semibold pt-2">Thank you! Your request has been successfully received.</p>
+                        </form>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER (pb-24 so WhatsApp button never overlaps text) -->
+        <footer class="bg-espresso text-warmIvory/70 py-12 px-6 lg:px-16 border-t border-white/10 pb-24">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <span class="font-syne text-lg font-bold text-white block mb-1" data-field="business_name">Balance Bowl</span>
+                    <p class="text-xs text-warmIvory/50">&copy; 2025 Balance Bowl, Gzira, Malta. All rights reserved.</p>
+                </div>
+
+                <!-- Font Awesome Social Icons -->
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-bronze hover:text-white transition-colors text-white"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-bronze hover:text-white transition-colors text-white"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-bronze hover:text-white transition-colors text-white"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-bronze hover:text-white transition-colors text-white"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+
+                <!-- Owner Admin Panel Link -->
+                <div>
+                    <a href="admin.html" class="text-xs font-semibold text-bronze hover:underline uppercase tracking-wider">Owner Admin Panel</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- FLOATING WHATSAPP / CHAT BUTTON -->
+    <a href="https://wa.me/35627320556" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 text-white shadow-2xl flex items-center justify-center text-2xl transition-transform hover:scale-110" aria-label="WhatsApp Chat">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- MODAL OVERLAY -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 bg-espresso/80 backdrop-blur-md hidden items-center justify-center p-6">
+        <div class="glass-card max-w-lg w-full p-8 rounded-3xl relative text-warmIvory">
+            <button id="modal-close" class="absolute top-6 right-6 text-white text-xl hover:text-bronze"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-body">
+                <!-- Dynamic modal content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM PER-SITE CARD TEMPLATES -->
+    <template id="tpl-offering">
+        <div class="glass-card-light p-6 rounded-3xl flex flex-col justify-between shadow-lg">
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <span data-tpl="category" class="text-[11px] uppercase tracking-widest font-bold text-bronze px-2.5 py-1 rounded-full bg-bronze/10"></span>
+                    <span data-tpl="price" class="font-syne text-lg font-bold text-espresso"></span>
+                </div>
+                <h3 data-tpl="title" class="font-syne text-xl font-bold text-espresso mb-2"></h3>
+                <p data-tpl="description" class="text-xs sm:text-sm text-espresso/70 mb-6 leading-relaxed"></p>
+            </div>
+            <a href="#booking" data-book-service="" class="inline-flex items-center space-x-2 text-xs uppercase tracking-wider font-bold text-bronze hover:text-espresso transition-colors">
+                <span>Select &rarr;</span>
+            </a>
+        </div>
+    </template>
+
+    <template id="tpl-showcase">
+        <div class="glass-card-light rounded-3xl overflow-hidden shadow-lg">
+            <div class="aspect-[4/3] overflow-hidden">
+                <img data-tpl="image" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Showcase Image" />
+            </div>
+            <div class="p-6">
+                <span data-tpl="tag" class="text-[11px] uppercase tracking-widest font-bold text-bronze mb-1 block"></span>
+                <h3 data-tpl="title" class="font-syne text-xl font-bold text-espresso mb-1"></h3>
+                <p data-tpl="subtitle" class="text-xs sm:text-sm text-espresso/70"></p>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-testimonial">
+        <div class="glass-card-light p-6 sm:p-8 rounded-3xl flex flex-col justify-between shadow-lg">
+            <p data-tpl="quote" class="text-xs sm:text-sm text-espresso/80 italic mb-6 leading-relaxed"></p>
+            <div>
+                <span data-tpl="author" class="font-syne text-sm font-bold text-espresso block"></span>
+                <span data-tpl="role" class="text-xs text-bronze font-medium"></span>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-faq">
+        <details class="group glass-card-light p-6 rounded-2xl shadow-sm">
+            <summary data-tpl="q" class="font-syne text-base font-bold text-espresso cursor-pointer flex items-center justify-between"></summary>
+            <p data-tpl="a" class="text-xs sm:text-sm text-espresso/70 mt-3 pt-3 border-t border-espresso/10 leading-relaxed"></p>
+        </details>
+    </template>
+
+    <!-- DEFAULT CONFIG JSON -->
+    <script id="default-config" type="application/json">
+    {
+        "tagline": "Nutritious plant-based dining on Gzira waterfront",
+        "hero_headline": "Wholesome plant-based bowls crafted for your wellbeing",
+        "hero_subtext": "Experience vibrant vegetarian and vegan culinary masterpieces right along Triq Ix-Xatt in Gzira. Nourish your body with locally sourced, organic ingredients designed for optimal health.",
+        "about_headline": "Why Gzira Locals Trust Balance Bowl",
+        "about_text": "Founded on the belief that healthy eating should never compromise on flavor, Balance Bowl has become Gzira's premier destination for wholesome plant-based cuisine. Our passionate culinary team crafts every bowl and green with dedication to sustainability, fresh produce, and exceptional taste. We invite you to experience a peaceful dining sanctuary overlooking the stunning Marsamxett Harbour.",
+        "stats": [{"value": "5+", "label": "Years in Gzira"}, {"value": "15K+", "label": "Bowls Served"}, {"value": "4.9★", "label": "Client Rating"}],
+        "offerings": [
+            {"title": "Mediterranean Quinoa Power Bowl", "category": "Signature Bowls", "price": "€12.50", "description": "Organic quinoa topped with roasted chickpeas, kalamata olives, cucumbers, and a zesty tahini dressing. Packed with plant-based protein and vibrant local flavors."},
+            {"title": "Avocado Green Goddess Salad", "category": "Greens", "price": "€11.00", "description": "Fresh baby spinach, sliced avocado, edamame, and toasted hemp seeds drizzled with our house-made herb dressing. A refreshing and nutrient-dense vitality booster."},
+            {"title": "Tofu Teriyaki Harvest Bowl", "category": "Signature Bowls", "price": "€13.50", "description": "Crispy organic tofu, brown rice, steamed broccoli, carrots, and sesame ginger glaze. Perfectly balanced to fuel your active Mediterranean lifestyle."},
+            {"title": "Custom Protein Superfood Bowl", "category": "Custom Creations", "price": "€14.00", "description": "Design your own masterpiece choosing from our daily selection of superfood bases, proteins, and dressings. Tailored entirely to your dietary preferences and nutritional needs."}
+        ],
+        "showcase": [
+            {"title": "Harbour View Seating", "tag": "Atmosphere", "subtitle": "Enjoy your wholesome meal with breathtaking views of the Manoel Island waterfront.", "image": "images/img_2.jpg"},
+            {"title": "Fresh Daily Harvest", "tag": "Ingredients", "subtitle": "We source our vegetables and organic produce daily from trusted Maltese farmers.", "image": "images/img_3.jpg"},
+            {"title": "Artisanal Preparation", "tag": "Craftsmanship", "subtitle": "Every bowl is meticulously prepared by our expert vegan chefs to ensure peak flavor.", "image": "images/img_4.jpg"},
+            {"title": "Cozy Interior Sanctuary", "tag": "Ambiance", "subtitle": "Relax in our warm, plant-filled dining space designed for mindful eating and community.", "image": "images/img_5.jpg"}
+        ],
+        "testimonials": [
+            {"author": "Maria Borg", "role": "Local Resident", "quote": "Balance Bowl is an absolute gem on the Gzira strand. The Mediterranean Quinoa Bowl is my go-to lunch for clean energy and incredible taste."},
+            {"author": "Liam Vella", "role": "Fitness Coach", "quote": "As someone who tracks macros, finding a restaurant with such transparent and nutritious vegan options is a game-changer. The quality here is consistently 4.9 stars!"},
+            {"author": "Elena Caruana", "role": "Regular Diner", "quote": "The atmosphere is so calming, and the staff treat you like family. I love bringing friends here for a healthy meal overlooking the marina."}
+        ],
+        "faqs": [
+            {"q": "Are all items on the menu 100% vegetarian and vegan?", "a": "Yes! Our entire menu at Balance Bowl is strictly plant-based, featuring 100% vegetarian and vegan ingredients with plenty of gluten-free options available."},
+            {"q": "Do you offer takeaway and delivery services in Gzira?", "a": "Absolutely. You can order online for quick pickup or take advantage of local delivery services operating around the Gzira, Sliema, and St. Julian's areas."},
+            {"q": "Do I need to make a reservation for dinner?", "a": "While walk-ins are always welcome along Triq Ix-Xatt, we recommend booking a table in advance during peak weekend hours to secure a prime waterfront view."}
+        ],
+        "translations_alt": {
+            "tagline": "Ikliet nutrittivi bbażati fuq il-pjanti fuq il-Marina tal-Gżira",
+            "hero_headline": "Bwieqi b'saħħithom magħmula għall-benesseri tiegħek",
+            "hero_subtext": "Esperjenza ta' ikel vegetarjan u vegan mill-aqwa eżatt tul Triq Ix-Xatt fil-Gżira. Nutri lil ġismek b'ingredjenti organiċi u lokali ddisinjati għal saħħa ottimali.",
+            "about_headline": "Għaliex il-Klijenti tal-Gżira Jafdaw lil Balance Bowl",
+            "about_text": "Imwaqqaf fuq il-kunċett li l-ikel tajjeb għas-saħħa m'għandux qatt jikkomprometti t-togħma, Balance Bowl sar id-destinazzjoni ewlenija fil-Gżira għall-kċina bbażata fuq il-pjanti. It-tim kulinari tagħna jipprepara kull platt b'dedikazzjoni għas-sostenibbiltà u ingredjenti friski. Aħna nistidnuk tesperjenza santwarju tal-ikel paċifiku li jħares lejn il-Port ta' Marsamxett.",
+            "offerings_title": "Il-Bwieqi u l-Insalati Primi Tagħna",
+            "showcase_title": "Is-Santwarju tal-Ikel",
+            "cta_book": "Ibbukkja Mejda",
+            "nav_services": "Menu",
+            "nav_tool": "Għodda",
+            "nav_work": "Gallerija",
+            "nav_reviews": "Reviżjonijiet",
+            "nav_contact": "Kuntatt"
+        },
+        "business_name": "Balance Bowl",
+        "category": "Restaurant",
+        "city": "Gzira",
+        "country": "Malta",
+        "phone": "+356 2732 0556",
+        "email": "contact@balance-bowl.com",
+        "address": "182 Triq Ix-Xatt, Gzira, Malta",
+        "currency": "EUR",
+        "currency_symbol": "€",
+        "hero_image": "images/img_0.jpg",
+        "about_image": "images/img_1.jpg",
+        "promo_video": "",
+        "offerings_title": "Our Signature Bowls & Greens",
+        "showcase_title": "The Dining Sanctuary",
+        "lang_alt": {"enabled": true, "code": "MT", "name": "Malti", "rtl": false}
+    }
+    </script>
+
+    <!-- CUSTOM WOW WIDGET & MAIN APP LOGIC -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Initialize AOS
+        if (typeof AOS !== 'undefined') {
+            AOS.init({ duration: 800, once: true });
+        }
+
+        // Load Config
+        let config = {};
+        const configEl = document.getElementById('default-config');
+        if (configEl) {
+            try {
+                config = JSON.parse(configEl.textContent);
+            } catch(e) {
+                console.error("Config JSON parse error", e);
+            }
+        }
+
+        // Populate dynamic fields
+        document.querySelectorAll('[data-field]').forEach(el => {
+            const field = el.getAttribute('data-field');
+            if (config[field]) {
+                el.textContent = config[field];
+            }
+        });
+
+        // Render Offerings
+        const offeringsGrid = document.getElementById('offerings-grid');
+        const tplOffering = document.getElementById('tpl-offering');
+        if (offeringsGrid && tplOffering && config.offerings) {
+            function renderOfferings(filter = 'all') {
+                offeringsGrid.innerHTML = '';
+                config.offerings.forEach(item => {
+                    if (filter === 'all' || item.category === filter) {
+                        const clone = tplOffering.content.cloneNode(true);
+                        clone.querySelector('[data-tpl="category"]').textContent = item.category;
+                        clone.querySelector('[data-tpl="title"]').textContent = item.title;
+                        clone.querySelector('[data-tpl="description"]').textContent = item.description;
+                        clone.querySelector('[data-tpl="price"]').textContent = item.price;
+                        
+                        const bookLink = clone.querySelector('[data-book-service]');
+                        if (bookLink) {
+                            bookLink.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                document.getElementById('lead-service').value = item.title + ' (' + item.price + ')';
+                                document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+                            });
+                        }
+                        offeringsGrid.appendChild(clone);
+                    }
+                });
+            }
+            renderOfferings();
+
+            // Offering Filter Buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-espresso', 'text-white');
+                        b.classList.add('bg-espresso/10', 'text-espresso');
+                    });
+                    btn.classList.remove('bg-espresso/10', 'text-espresso');
+                    btn.classList.add('bg-espresso', 'text-white');
+                    renderOfferings(btn.getAttribute('data-filter'));
+                });
+            });
+        }
+
+        // Render Showcase
+        const showcaseGrid = document.getElementById('showcase-grid');
+        const tplShowcase = document.getElementById('tpl-showcase');
+        if (showcaseGrid && tplShowcase && config.showcase) {
+            config.showcase.forEach(item => {
+                const clone = tplShowcase.content.cloneNode(true);
+                clone.querySelector('[data-tpl="image"]').src = item.image;
+                clone.querySelector('[data-tpl="image"]').alt = item.title;
+                clone.querySelector('[data-tpl="tag"]').textContent = item.tag;
+                clone.querySelector('[data-tpl="title"]').textContent = item.title;
+                clone.querySelector('[data-tpl="subtitle"]').textContent = item.subtitle;
+                showcaseGrid.appendChild(clone);
+            });
+        }
+
+        // Render Testimonials
+        const testimonialsGrid = document.getElementById('testimonials-grid');
+        const tplTestimonial = document.getElementById('tpl-testimonial');
+        if (testimonialsGrid && tplTestimonial && config.testimonials) {
+            config.testimonials.forEach(item => {
+                const clone = tplTestimonial.content.cloneNode(true);
+                clone.querySelector('[data-tpl="quote"]').textContent = `"${item.quote}"`;
+                clone.querySelector('[data-tpl="author"]').textContent = item.author;
+                clone.querySelector('[data-tpl="role"]').textContent = item.role;
+                testimonialsGrid.appendChild(clone);
+            });
+        }
+
+        // CUSTOM WOW WIDGET: Macro & Bowl Architect Logic
+        const baseBtns = document.querySelectorAll('#builder-bases button');
+        const proteinBtns = document.querySelectorAll('#builder-proteins button');
+        const toppingCheckboxes = document.querySelectorAll('#builder-toppings input');
+        
+        let selectedBase = { name: "Organic Quinoa", cal: 180, pro: 6, carb: 32, fat: 3, price: 3.50 };
+        let selectedProtein = { name: "Grilled Sea Bass", cal: 220, pro: 28, carb: 0, fat: 11, price: 6.50 };
+
+        function updateBowlBuilder() {
+            let totalCal = selectedBase.cal + selectedProtein.cal;
+            let totalPro = selectedBase.pro + selectedProtein.pro;
+            let totalCarb = selectedBase.carb + selectedProtein.carb;
+            let totalFat = selectedBase.fat + selectedProtein.fat;
+            let totalPrice = selectedBase.price + selectedProtein.price;
+            
+            let recipeDesc = `${selectedBase.name} + ${selectedProtein.name}`;
+
+            toppingCheckboxes.forEach(chk => {
+                if (chk.checked) {
+                    totalCal += parseInt(chk.getAttribute('data-cal'));
+                    totalPro += parseInt(chk.getAttribute('data-pro'));
+                    totalCarb += parseInt(chk.getAttribute('data-carb'));
+                    totalFat += parseInt(chk.getAttribute('data-fat'));
+                    totalPrice += parseFloat(chk.getAttribute('data-price'));
+                    recipeDesc += `, ${chk.getAttribute('data-name')}`;
+                }
+            });
+
+            // Update DOM
+            document.getElementById('stat-cal').textContent = totalCal;
+            document.getElementById('stat-pro').textContent = totalPro + 'g';
+            document.getElementById('stat-carb').textContent = totalCarb + 'g';
+            document.getElementById('stat-fat').textContent = totalFat + 'g';
+            document.getElementById('stat-price').textContent = '€' + totalPrice.toFixed(2);
+
+            document.getElementById('render-base-text').textContent = selectedBase.name;
+            document.getElementById('render-protein-text').textContent = '+ ' + selectedProtein.name;
+            document.getElementById('live-bowl-title').textContent = recipeDesc;
+        }
+
+        baseBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                baseBtns.forEach(b => {
+                    b.classList.remove('active', 'border-white/20', 'bg-white/10');
+                    b.classList.add('border-white/10', 'bg-white/5');
+                });
+                btn.classList.add('active', 'border-white/20', 'bg-white/10');
+                selectedBase = {
+                    name: btn.getAttribute('data-name'),
+                    cal: parseInt(btn.getAttribute('data-cal')),
+                    pro: parseInt(btn.getAttribute('data-pro')),
+                    carb: parseInt(btn.getAttribute('data-carb')),
+                    fat: parseInt(btn.getAttribute('data-fat')),
+                    price: parseFloat(btn.getAttribute('data-price'))
+                };
+                updateBowlBuilder();
+            });
+        });
+
+        proteinBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                proteinBtns.forEach(b => {
+                    b.classList.remove('active', 'border-white/20', 'bg-white/10');
+                    b.classList.add('border-white/10', 'bg-white/5');
+                });
+                btn.classList.add('active', 'border-white/20', 'bg-white/10');
+                selectedProtein = {
+                    name: btn.getAttribute('data-name'),
+                    cal: parseInt(btn.getAttribute('data-cal')),
+                    pro: parseInt(btn.getAttribute('data-pro')),
+                    carb: parseInt(btn.getAttribute('data-carb')),
+                    fat: parseInt(btn.getAttribute('data-fat')),
+                    price: parseFloat(btn.getAttribute('data-price'))
+                };
+                updateBowlBuilder();
+            });
+        });
+
+        toppingCheckboxes.forEach(chk => {
+            chk.addEventListener('change', updateBowlBuilder);
+        });
+
+        // Order Custom Bowl Button -> copy to #lead-details and scroll
+        const builderOrderBtn = document.getElementById('builder-order-btn');
+        if (builderOrderBtn) {
+            builderOrderBtn.addEventListener('click', () => {
+                const title = document.getElementById('live-bowl-title').textContent;
+                const price = document.getElementById('stat-price').textContent;
+                document.getElementById('lead-service').value = "Custom Superfood Bowl (" + price + ")";
+                document.getElementById('lead-details').value = "Recipe: " + title + " | Macros: " + document.getElementById('stat-cal').textContent + " kcal, " + document.getElementById('stat-pro').textContent + " Protein";
+                document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // Form Submit Handler
+        const leadForm = document.getElementById('lead-form');
+        if (leadForm) {
+            leadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const successMsg = document.getElementById('lead-success');
+                successMsg.classList.remove('hidden');
+                leadForm.reset();
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 5000);
+            });
+        }
+
+        // Language Toggle functionality (EN / MT)
+        let isMaltese = false;
+        function toggleLanguage() {
+            isMaltese = !isMaltese;
+            const t = config.translations_alt;
+            if (!t) return;
+
+            document.querySelectorAll('[data-field]').forEach(el => {
+                const field = el.getAttribute('data-field');
+                if (isMaltese && t[field]) {
+                    el.textContent = t[field];
+                } else if (!isMaltese && config[field]) {
+                    el.textContent = config[field];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (isMaltese && t[key]) {
+                    el.textContent = t[key];
+                } else if (!isMaltese && config[key]) {
+                    el.textContent = config[key];
+                }
+            });
+        }
+
+        const langBtn = document.getElementById('lang-toggle');
+        const langBtnMob = document.getElementById('lang-toggle-mobile');
+        if (langBtn) langBtn.addEventListener('click', toggleLanguage);
+        if (langBtnMob) langBtnMob.addEventListener('click', toggleLanguage);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu && mobileMenuClose) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+            mobileMenuClose.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+    });
+    </script>
+</body>
+</html>
